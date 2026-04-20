@@ -1,65 +1,272 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
 
 export default function Home() {
+  const [cabType, setCabType] = useState("");
+
+  const message = `Hi Munsel Manavai, I want to book a cab.%0A%0ACab Type: ${cabType} %0APickup:%20%0ADrop:%20%0APassengers%20count:%20%0ATime:%20`;
+  const whatsappUrl = `https://wa.me/919865689156?text=${message}`;
+
+  const cabs = [
+    { label: "Mini",  img: "/mini.png"  },
+    { label: "Sedan", img: "/sedan.png" },
+    { label: "SUV",   img: "/suv.png"   },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#0a0a0f",
+        color: "#f0ede8",
+        fontFamily: "'Segoe UI', sans-serif",
+        paddingBottom: 48,
+        position: "relative",
+        overflowX: "hidden",
+      }}
+    >
+      {/* Ambient glow */}
+      <div
+        style={{
+          position: "fixed",
+          top: -120,
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: 500,
+          height: 500,
+          background: "radial-gradient(circle, rgba(255,200,60,0.10) 0%, transparent 70%)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+
+      {/* Header */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          padding: "52px 24px 32px",
+        }}
+      >
+        <div
+          style={{
+            width: 90,
+            height: 90,
+            borderRadius: "50%",
+            border: "1.5px solid rgba(255,200,60,0.35)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginBottom: 18,
+            boxShadow: "0 0 32px rgba(255,200,60,0.12), inset 0 0 16px rgba(255,200,60,0.04)",
+            background: "rgba(255,200,60,0.03)",
+          }}
+        >
+          <img
+            src="/logo.png"
+            alt="Munsel Manavai Logo"
+            style={{ width: 66, height: 66, borderRadius: "50%", objectFit: "cover" }}
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+        <h1
+          style={{
+            fontSize: 26,
+            fontWeight: 800,
+            letterSpacing: "-0.5px",
+            color: "#f0ede8",
+            margin: 0,
+          }}
+        >
+          முன்செல் மணவை
+        </h1>
+        <p
+          style={{
+            fontSize: 11,
+            fontWeight: 300,
+            letterSpacing: "3px",
+            textTransform: "uppercase",
+            color: "rgba(240,237,232,0.4)",
+            marginTop: 6,
+          }}
+        >
+          Go Forward Manavai
+        </p>
+      </div>
+
+      {/* Divider */}
+      <div
+        style={{
+          width: "calc(100% - 48px)",
+          maxWidth: 420,
+          margin: "0 auto 24px",
+          height: 1,
+          background: "linear-gradient(90deg, transparent, rgba(255,200,60,0.18), transparent)",
+        }}
+      />
+
+      {/* Cab Selection Card */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          background: "rgba(255,255,255,0.03)",
+          border: "1px solid rgba(255,255,255,0.07)",
+          borderRadius: 20,
+          padding: 22,
+          margin: "0 20px 16px",
+        }}
+      >
+        <p
+          style={{
+            fontSize: 11,
+            fontWeight: 600,
+            letterSpacing: "2.5px",
+            textTransform: "uppercase",
+            color: "rgba(255,200,60,0.7)",
+            marginBottom: 14,
+            textAlign: "center",
+          }}
+        >
+          Choose Your Cab
+        </p>
+
+        <div style={{ display: "flex", gap: 10 }}>
+          {cabs.map(({ label, img }) => {
+            const isActive = cabType === label;
+            return (
+              <button
+                key={label}
+                onClick={() => setCabType(label)}
+                style={{
+                  flex: 1,
+                  background: "none",
+                  border: "none",
+                  padding: 0,
+                  cursor: "pointer",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "16px 8px",
+                    borderRadius: 14,
+                    border: isActive ? "1px solid rgba(255,200,60,0.6)" : "1px solid rgba(255,255,255,0.08)",
+                    background: isActive ? "rgba(255,200,60,0.08)" : "rgba(255,255,255,0.04)",
+                    boxShadow: isActive ? "0 0 20px rgba(255,200,60,0.10)" : "none",
+                    gap: 8,
+                    transition: "all 0.25s ease",
+                  }}
+                >
+                  <img
+                    src={img}
+                    alt={label}
+                    style={{
+                      width: 56,
+                      height: 36,
+                      objectFit: "contain",
+                      opacity: isActive ? 1 : 0.6,
+                    }}
+                  />
+                  <span
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: isActive ? "#ffc83c" : "rgba(240,237,232,0.85)",
+                      letterSpacing: "0.3px",
+                    }}
+                  >
+                    {label}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Contact Card */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          background: "rgba(255,255,255,0.03)",
+          border: "1px solid rgba(255,255,255,0.07)",
+          borderRadius: 20,
+          padding: 22,
+          margin: "0 20px 16px",
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="tel:9865689156"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              padding: 17,
+              borderRadius: 14,
+              background: "linear-gradient(135deg, #ffc83c 0%, #ff9f00 100%)",
+              color: "#0a0a0f",
+              fontSize: 15,
+              fontWeight: 700,
+              letterSpacing: "0.3px",
+              textDecoration: "none",
+              boxShadow: "0 8px 24px rgba(255,160,0,0.22)",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            <span>📞</span>
+            <span>Call Now</span>
           </a>
+
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={whatsappUrl}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              padding: 17,
+              borderRadius: 14,
+              background: "rgba(255,255,255,0.04)",
+              border: "1px solid rgba(255,255,255,0.10)",
+              color: "rgba(240,237,232,0.85)",
+              fontSize: 15,
+              fontWeight: 600,
+              letterSpacing: "0.3px",
+              textDecoration: "none",
+            }}
           >
-            Documentation
+            <span>💬</span>
+            <span>WhatsApp Booking</span>
           </a>
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Footer */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 16,
+          marginTop: 28,
+        }}
+      >
+        <span style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.22)", fontWeight: 300 }}>Fast</span>
+        <span style={{ color: "rgba(255,200,60,0.28)", fontSize: 10 }}>✦</span>
+        <span style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.22)", fontWeight: 300 }}>Safe</span>
+        <span style={{ color: "rgba(255,200,60,0.28)", fontSize: 10 }}>✦</span>
+        <span style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.22)", fontWeight: 300 }}>Local</span>
+      </div>
+    </main>
   );
 }
