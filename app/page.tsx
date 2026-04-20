@@ -1,5 +1,12 @@
 "use client";
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: string }>;
+}
 
 export default function Home() {
   const [cabType, setCabType] = useState("");
@@ -12,6 +19,24 @@ export default function Home() {
     { label: "Sedan", img: "/sedan.png" },
     { label: "SUV",   img: "/suv.png"   },
   ];
+
+
+  const [deferredPrompt, setDeferredPrompt] =
+  useState<BeforeInstallPromptEvent | null>(null);
+
+  
+
+useEffect(() => {
+  const handler = (e: BeforeInstallPromptEvent) => {
+    e.preventDefault();
+    setDeferredPrompt(e);
+  };
+
+  window.addEventListener("beforeinstallprompt", handler as EventListener);
+
+  return () => window.removeEventListener("beforeinstallprompt", handler as EventListener);
+}, []);
+
 
   return (
     <main
@@ -266,7 +291,31 @@ export default function Home() {
         <span style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.22)", fontWeight: 300 }}>Safe</span>
         <span style={{ color: "rgba(255,200,60,0.28)", fontSize: 10 }}>✦</span>
         <span style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.22)", fontWeight: 300 }}>Local</span>
+      
+
+
+
+
+              <button
+          onClick={async () => {
+            if (!deferredPrompt) return;
+
+            deferredPrompt.prompt();
+            const choice = await deferredPrompt.userChoice;
+
+            if (choice.outcome === "accepted") {
+              console.log("App installed");
+            }
+
+            setDeferredPrompt(null);
+          }}
+        >
+          📲 Install App
+        </button>
+      
       </div>
+
+
     </main>
   );
 }
