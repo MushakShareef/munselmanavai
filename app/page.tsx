@@ -286,11 +286,11 @@ useEffect(() => {
           marginTop: 28,
         }}
       >
-        <span style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.22)", fontWeight: 300 }}>Fast</span>
-        <span style={{ color: "rgba(255,200,60,0.28)", fontSize: 10 }}>✦</span>
-        <span style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.22)", fontWeight: 300 }}>Safe</span>
-        <span style={{ color: "rgba(255,200,60,0.28)", fontSize: 10 }}>✦</span>
-        <span style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.22)", fontWeight: 300 }}>Local</span>
+        <span style={{ fontSize: 12, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.75)", fontWeight: 700 }}>Fast</span>
+        <span style={{ color: "rgba(255,200,60,0.6)", fontSize: 10 }}>✦</span>
+        <span style={{ fontSize: 12, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.75)", fontWeight: 700 }}>Safe</span>
+        <span style={{ color: "rgba(255,200,60,0.6)", fontSize: 10 }}>✦</span>
+        <span style={{ fontSize: 12, letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(240,237,232,0.75)", fontWeight: 700 }}>Local</span>
       
 
 
