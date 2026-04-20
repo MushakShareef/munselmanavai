@@ -105,7 +105,7 @@ useEffect(() => {
             margin: 0,
           }}
         >
-          முன்செல் மணவை
+          முன்செல் Manavai
         </h1>
         <p
           style={{
